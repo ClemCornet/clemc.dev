@@ -3,7 +3,7 @@
   command = "pnpm build"
 
 [build.environment]
-  NODE_VERSION = "22.20.0"
+  NODE_VERSION = "22.24.0"
 
 [images]
   remote_images = ["https://github.com/.*"]
