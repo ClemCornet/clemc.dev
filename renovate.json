@@ -6,6 +6,7 @@
     "schedule:earlyMondays"
   ],
   "rangeStrategy": "bump",
+  "minimumReleaseAge": "5 days",
   "packageRules": [
     {
       "dependencyDashboardApproval": true,
