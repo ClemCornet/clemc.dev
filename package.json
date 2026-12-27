@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "typecheck": "npx nuxi typecheck",
-    "prepare": "husky || true"
+    "prepare": "husky || true && skills-npm"
   },
   "dependencies": {
     "@ai-sdk/openai": "^2.0.147",
@@ -34,14 +34,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@antfu/skills": "^0.1.5",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
+    "skills-npm": "^4.2.0",
     "vue-tsc": "^3.4.5"
   },
-  "packageManager": "pnpm@10.34.10",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "better-sqlite3"
-    ]
-  }
+  "packageManager": "pnpm@12.31.0"
 }
