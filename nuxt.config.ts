@@ -35,7 +35,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    openaiApiKey: '',
+    anthropicApiKey: '',
   },
 
   routeRules: {

@@ -13,7 +13,7 @@
     "prepare": "husky || true && skills-npm"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^2.0.147",
+    "@ai-sdk/anthropic": "^2.0.118",
     "@ai-sdk/vue": "^2.0.304",
     "@date-fns/tz": "^1.5.0",
     "@iconify-json/iconoir": "^1.2.12",

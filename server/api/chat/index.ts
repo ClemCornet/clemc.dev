@@ -1,14 +1,14 @@
 import type { H3Event } from 'h3'
 import type { UIMessage } from 'ai'
 import { streamText, convertToModelMessages, tool, stepCountIs, APICallError } from 'ai'
-import { createOpenAI } from '@ai-sdk/openai'
+import { createAnthropic } from '@ai-sdk/anthropic'
 import { z } from 'zod'
 
 export default defineLazyEventHandler(async () => {
-  const apiKey = useRuntimeConfig().openaiApiKey
+  const apiKey = useRuntimeConfig().anthropicApiKey
   console.log('[Chat API] Initializing - API Key present:', !!apiKey)
-  if (!apiKey) throw new Error('Missing OpenAI API key')
-  const openai = createOpenAI({
+  if (!apiKey) throw new Error('Missing Anthropic API key')
+  const anthropic = createAnthropic({
     apiKey: apiKey,
   })
 
@@ -18,7 +18,7 @@ export default defineLazyEventHandler(async () => {
       console.log('[Chat API] Received messages:', messages.length)
 
       const result = streamText({
-        model: openai('gpt-4o'),
+        model: anthropic('claude-haiku-5-5'),
         system: `You are an assistant presenting Clément Cornet's resume.
 
 STRICT RULES:
