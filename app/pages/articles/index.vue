@@ -5,6 +5,13 @@ useSeoMeta({
   ogTitle: 'Clement Cornet - Frontend Developer',
   description,
 })
+
+const { data: posts } = await useAsyncData('blog-list', () =>
+  queryCollection('blog')
+    .select('path', 'title', 'description', 'date')
+    .order('date', 'DESC')
+    .all(),
+)
 </script>
 
 <template>
@@ -17,6 +24,12 @@ useSeoMeta({
         Discover daily insights and lessons from my journey as a frontend developer, covering JavaScript, TypeScript, Vue.js, Nuxt.js, and more. 🎢
       </p>
     </div>
-    <HomeBlogFeatured />
+    <div class="flex flex-col gap-6">
+      <BlogCard
+        v-for="post in posts"
+        :key="post.path"
+        :blog-post="post"
+      />
+    </div>
   </main>
 </template>

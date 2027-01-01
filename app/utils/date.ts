@@ -3,7 +3,8 @@ import { TZDate } from '@date-fns/tz'
 
 export const formatDate = (date: Date | string, format = 'do MMM, yyy') => {
   if (typeof date === 'string') {
-    date = new Date(date)
+    // Format in UTC so the server and every client render the same day
+    date = new TZDate(date, 'UTC')
   }
   return formatFns(date, format)
 }

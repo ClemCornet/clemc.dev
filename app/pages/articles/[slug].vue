@@ -1,28 +1,34 @@
 <script setup lang="ts">
-// import type { BlogPost } from '~/types'
+const route = useRoute('articles-slug')
+const path = `/articles/${route.params.slug}`
 
-// const params = useParams<{ slug: string }>()
-// const { data: post, status: postStatus } = await useAsyncData(() =>
-//   queryContent<BlogPost>(`/blog/${params.value.slug}`)
-//     .findOne(),
-// )
-// const { data: viewsCount } = await useFetch(`/api/viewsCount/${params.value.slug}`)
+const { data: post } = await useAsyncData(path, () =>
+  queryCollection('blog').path(path).first(),
+)
 
-// const isArticleLoading = computed(() => {
-//   return postStatus.value === 'pending'
-// })
+if (!post.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Article not found', fatal: true })
+}
+
+useSeoMeta({
+  title: post.value.title,
+  ogTitle: post.value.title,
+  description: post.value.description,
+  ogDescription: post.value.description,
+  ogType: 'article',
+  articlePublishedTime: post.value.date,
+})
 </script>
 
 <template>
-  <UContainer
-    :ui="{
-      base: 'w-full flex-1',
-      constrained: 'max-w-2xl',
-      padding: 'py-12 px-4 sm:px-6 lg:px-0',
-    }"
+  <main
+    v-if="post"
+    class="my-8"
   >
-    <div>
-      ...loading
-    </div>
-  </UContainer>
+    <ArticleHeader :post="post" />
+    <ContentRenderer
+      class="mt-8"
+      :value="post"
+    />
+  </main>
 </template>

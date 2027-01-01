@@ -45,16 +45,16 @@ defineOptions({
       border
       border-slate-400/20
       bg-gray-100/80
+      overflow-x-auto
       px-4
+      py-3
       text-sm
       dark:border-slate-200/20
       dark:bg-gray-800/40`, {
       [$props.class as string]: true,
       'mt-0 rounded-t-none': $props.filename,
     }]"
-  >
-    <slot />
-</pre>
+  ><slot /></pre>
 </template>
 
 <style>

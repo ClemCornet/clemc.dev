@@ -1,15 +1,9 @@
-import type { ParsedContent } from '@nuxt/content'
+import type { BlogCollectionItem } from '@nuxt/content'
 
-export interface BlogPost extends ParsedContent {
-  title: string
-  description: string
-  date: string
-  label: string[]
-  slug: string
-}
+export type BlogPost = BlogCollectionItem
 
-export type Categories = 'nuxt' | 'typescript' | 'css' | 'lifestyle'
+export type Categories = BlogPost['label'][number]
 
-export interface BlogCategories extends ParsedContent {
+export interface BlogCategories {
   categories: Array<Categories>
 }
