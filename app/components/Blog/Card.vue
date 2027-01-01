@@ -2,35 +2,26 @@
 import type { BlogPost } from '~/types'
 
 defineProps<{
-  blogPost: BlogPost
+  blogPost: Pick<BlogPost, 'path' | 'title' | 'description' | 'date'>
 }>()
 </script>
 
 <template>
-  <article class="mb-4">
-    <ULink to="/">
+  <article>
+    <ULink :to="blogPost.path">
       <h3 class="mb-1 text-lg font-semibold underline underline-offset-4">
-        title
+        {{ blogPost.title }}
       </h3>
       <p class="mb-1 text-gray-600 dark:text-gray-200">
-        description
+        {{ blogPost.description }}
       </p>
-      <div class="flex gap-x-2 text-sm font-light text-gray-500 dark:text-gray-400">
-        <div class="flex items-center">
-          <UIcon
-            class="mr-0.5 size-4"
-            name="i-iconoir-clock"
-          />
-          <p>{{ new Date() }}</p>
-        </div>
-        <div class="flex items-center">
-          <UIcon
-            class="mr-0.5 size-5"
-            name="i-iconoir-eye-empty"
-          />
-          <span>0</span>
-        </div>
+      <div class="flex items-center text-sm font-light text-gray-500 dark:text-gray-400">
+        <UIcon
+          class="mr-0.5 size-4"
+          name="i-iconoir-clock"
+        />
+        <time :datetime="blogPost.date">{{ formatDate(blogPost.date) }}</time>
       </div>
-    </Ulink>
+    </ULink>
   </article>
 </template>

@@ -30,6 +30,11 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Tailwind, Nuxt UI and Shiki expect `.dark`, not the default `.dark-mode`
+  colorMode: {
+    classSuffix: '',
+  },
+
   ui: {
     colorMode: false,
   },
@@ -42,7 +47,7 @@ export default defineNuxtConfig({
     // Static pages
     '/': { prerender: true },
     '/about/**': { prerender: true },
-    '/blog/**': { prerender: true },
+    '/articles/**': { prerender: true },
     '/projects/**': { prerender: true },
 
     // Serverless functions
@@ -58,6 +63,9 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'netlify',
+    prerender: {
+      crawlLinks: true,
+    },
   },
 
   vite: {
